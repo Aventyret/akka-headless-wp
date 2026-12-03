@@ -19,11 +19,12 @@ Handles post data retrieval and transformation.
 Returns a full "Post Single" object for a given post.
 
 **Parameters:**
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `$post_id_or_post` | `int\|WP_Post\|null` | `null` | Post ID or WP_Post object. If null, uses global `$post`. |
-| `$post_status` | `array` | `['publish']` | Allowed post statuses. |
-| `$get_autosaved` | `bool` | `false` | If true, fetches autosaved content. |
+
+| Parameter          | Type                 | Default       | Description                                              |
+| ------------------ | -------------------- | ------------- | -------------------------------------------------------- |
+| `$post_id_or_post` | `int\|WP_Post\|null` | `null`        | Post ID or WP_Post object. If null, uses global `$post`. |
+| `$post_status`     | `array`              | `['publish']` | Allowed post statuses.                                   |
+| `$get_autosaved`   | `bool`               | `false`       | If true, fetches autosaved content.                      |
 
 **Returns:** `array|null` — [Post Single](../hooks/README.md#akka_post_single) or null if not found.
 
@@ -38,8 +39,9 @@ Returns a full "Post Single" object for a given post.
 Returns a "Post Blurb" object for a single post by ID.
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
+
+| Parameter  | Type  | Description  |
+| ---------- | ----- | ------------ |
 | `$post_id` | `int` | The post ID. |
 
 **Returns:** `array|null` — [Post Blurb](../hooks/README.md#akka_post_blurb) or null.
@@ -55,8 +57,9 @@ Returns a "Post Blurb" object for a single post by ID.
 Returns an array of [Post Blurb](../hooks/README.md#akka_post_blurb) based on WP_Query arguments.
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
+
+| Parameter     | Type    | Description                  |
+| ------------- | ------- | ---------------------------- |
 | `$query_args` | `array` | Standard WP_Query arguments. |
 
 **Returns:** `array` — Array of Post Blurb objects.
@@ -72,9 +75,10 @@ Returns an array of [Post Blurb](../hooks/README.md#akka_post_blurb) based on WP
 Converts an array of WP_Post objects to Post Blurb objects.
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$posts` | `array` | Array of WP_Post objects. |
+
+| Parameter | Type    | Description               |
+| --------- | ------- | ------------------------- |
+| `$posts`  | `array` | Array of WP_Post objects. |
 
 **Returns:** `array` — Array of [Post Blurb](../hooks/README.md#akka_post_blurb).
 
@@ -89,9 +93,10 @@ Converts an array of WP_Post objects to Post Blurb objects.
 Converts a single WP_Post object to a Post Blurb object.
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$post` | `WP_Post` | A WordPress post object. |
+
+| Parameter | Type      | Description              |
+| --------- | --------- | ------------------------ |
+| `$post`   | `WP_Post` | A WordPress post object. |
 
 **Returns:** `array` — [Post Blurb](../hooks/README.md#akka_post_blurb).
 
@@ -106,8 +111,9 @@ Converts a single WP_Post object to a Post Blurb object.
 Returns the frontend URL for a post.
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
+
+| Parameter  | Type  | Description  |
+| ---------- | ----- | ------------ |
 | `$post_id` | `int` | The post ID. |
 
 **Returns:** `string` — The post URL.
@@ -127,11 +133,12 @@ Utilities for registering and managing custom post types and for managing core p
 Registers a custom post type with Akka conventions.
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$post_type_slug` | `string` | The post type identifier (e.g., `'product'`). |
-| `$args` | `array` | Standard WordPress `register_post_type` arguments. |
-| `$options` | `array` | Akka-specific options (see below). |
+
+| Parameter         | Type     | Description                                        |
+| ----------------- | -------- | -------------------------------------------------- |
+| `$post_type_slug` | `string` | The post type identifier (e.g., `'product'`).      |
+| `$args`           | `array`  | Standard WordPress `register_post_type` arguments. |
+| `$options`        | `array`  | Akka-specific options (see below).                 |
 
 **Args (merged with defaults):**
 
@@ -207,10 +214,11 @@ Unregisters the default WordPress 'post' post type.
 Renames an existing post type's labels.
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
+
+| Parameter    | Type     | Description                               |
+| ------------ | -------- | ----------------------------------------- |
 | `$post_type` | `string` | The post type to rename (e.g., `'post'`). |
-| `$labels` | `array` | Array with Wordpress post type labels. |
+| `$labels`    | `array`  | Array with Wordpress post type labels.    |
 
 **Example:**
 
@@ -232,10 +240,11 @@ Renames an existing post type's labels.
 Sets a default blocks template for a post type.
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$post_type_slug` | `string` | The post type. |
-| `$blocks_template` | `array` | Gutenberg blocks template array. |
+
+| Parameter          | Type     | Description                      |
+| ------------------ | -------- | -------------------------------- |
+| `$post_type_slug`  | `string` | The post type.                   |
+| `$blocks_template` | `array`  | Gutenberg blocks template array. |
 
 ---
 
@@ -258,11 +267,12 @@ Utilities for registering and managing taxonomies.
 Registers a custom taxonomy with Akka conventions.
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$taxonomy_slug` | `string` | The taxonomy identifier. |
-| `$args` | `array` | Standard WordPress `register_taxonomy` arguments. |
-| `$options` | `array` | Akka-specific options. |
+
+| Parameter        | Type     | Description                                       |
+| ---------------- | -------- | ------------------------------------------------- |
+| `$taxonomy_slug` | `string` | The taxonomy identifier.                          |
+| `$args`          | `array`  | Standard WordPress `register_taxonomy` arguments. |
+| `$options`       | `array`  | Akka-specific options.                            |
 
 **Options:**
 
@@ -332,10 +342,11 @@ Helper methods for resolving ACF fields and related data. These methods can also
 Resolves a field value from a fields array or post object.
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$fields_source` | `array` | Either an array with `'fields'` key, a direct fields array, or a post single or blurb object. |
-| `$field_name` | `string` | The field name to retrieve. |
+
+| Parameter        | Type     | Description                                                                                   |
+| ---------------- | -------- | --------------------------------------------------------------------------------------------- |
+| `$fields_source` | `array`  | Either an array with `'fields'` key, a direct fields array, or a post single or blurb object. |
+| `$field_name`    | `string` | The field name to retrieve.                                                                   |
 
 **Returns:** `mixed` — The field value or null.
 
@@ -487,12 +498,12 @@ The term has the same shape as the terms in a post's `terms` and is passed throu
 
 ```php
 [
-    'term_id' => int,
-    'parent_id' => int,
-    'name' => string,
-    'slug' => string,
-    'url' => string,
-]
+  'term_id' => int,
+  'parent_id' => int,
+  'name' => string,
+  'slug' => string,
+  'url' => string,
+];
 ```
 
 **Example:**
@@ -527,10 +538,11 @@ Handles registration of Akka Blocks (custom server-rendered blocks).
 Registers an Akka Block that renders props to a frontend component. The block needs to be registered in the editor javascript as well with the same block type identifier. Additionaly there needs to be a matching AkkaComponent imported in AkkaComponents.jsx in the frontend application.
 
 **Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
+
+| Parameter     | Type     | Description                                   |
+| ------------- | -------- | --------------------------------------------- |
 | `$block_type` | `string` | Block type identifier (e.g., `'theme/hero'`). |
-| `$args` | `array` | Block configuration. |
+| `$args`       | `array`  | Block configuration.                          |
 
 **Args:**
 
@@ -574,6 +586,65 @@ Registers a Solarplexus block as an Akka Block. The block needs to be registered
     'post_types' => array,                // Optional
     'block_props_callback' => callable,   // Receives ($post_id, $splx_args) – $splx_args in Akka have `posts` which is an array of Akka Blurbs and `post_objects` which is an array of `WP_Post`
 ]
+```
+
+---
+
+### register_acf_block_type
+
+```php
+\Akka\AkkaBlocks::register_block_type($block_type, $acf_args = [], $args = []);
+```
+
+Registers an ACF block that renders props to a frontend component. There needs to be a matching AkkaComponent imported in AkkaComponents.jsx in the frontend application.
+
+NOTE: Currently `mode` for Akka ACF block will be forced into `edit`. Support for `preview` and `auto` is coming up.
+
+**Parameters:**
+
+| Parameter     | Type     | Description                                          |
+| ------------- | -------- | ---------------------------------------------------- |
+| `$block_type` | `string` | Block type identifier (e.g., `'theme/hero'`).        |
+| `$acf_args`   | `array`  | Args to acfs `acf_register_block_type`. See ACF docs |
+| `$args`       | `array`  | Block configuration.                                 |
+
+**Args:**
+
+```php
+[
+    'akka_component_name' => string,      // Required: Frontend component name
+    'block_props_callback' => callable,   // Optional: Transform block attributes (acf fields) to props
+]
+```
+
+**Example:**
+
+```php
+\Akka\AkkaBlocks::register_block_type(
+  'akka/hero',
+  [
+    'name' => 'hero',
+    'title' => __('Hero', 'akka-theme'),
+    'mode' => 'auto',
+    'post_types' => ['page', 'post'],
+    'multiple' => false,
+    'supports' => [
+      'multiple' => true,
+      'align' => false,
+      'mode' => false,
+      'jsx' => true,
+    ],
+  ],
+  [
+    'akka_component_name' => 'Hero',
+    'block_props_callback' => function ($post_id, $block_attributes) {
+      return [
+        'title' => $block_attributes['title_field_name'],
+        'image' => \Akka\Resolvers::resolve_image($block_attributes['image_field_name']),
+      ];
+    },
+  ]
+);
 ```
 
 ---

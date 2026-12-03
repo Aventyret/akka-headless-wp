@@ -138,6 +138,64 @@ class AkkaBlocks
         );
     }
 
+    public static function register_acf_block_type($block_type, $acf_args, $args = [])
+    {
+        if (!Resolvers::resolve_field($args, 'akka_component_name')) {
+            throw new \Exception('Missing akka component name for Acf block ' . $block_type);
+        }
+
+        add_filter('akka_allowed_blocks', function ($blocks) use ($block_type, $args) {
+            $allow_block = true;
+            // If post types are defined, the block is allowed on these post types
+            if (Resolvers::resolve_field($args, 'post_types')) {
+                $allow_block = in_array(get_post_type(), $args['post_types']);
+            }
+            if ($allow_block) {
+                $blocks = Blocks::add_allowed_blocks($blocks, [$block_type]);
+            }
+            return $blocks;
+        });
+
+        if (!Resolvers::resolve_field($args, 'block_props_callback')) {
+            // If no props callback is provided, props are the same as block attributes
+            self::register_acf_block_type(
+                $block_type,
+                $acf_args,
+                array_merge($args, [
+                    'block_props_callback' => function ($post_id, $block_attributes) {
+                        return $block_attributes;
+                    },
+                ])
+            );
+            return;
+        }
+
+        self::$akka_blocks[$block_type] = $args;
+
+        add_action('acf/init', function () use ($block_type, $acf_args, $args) {
+            acf_register_block_type(
+                array_merge($acf_args, [
+                    'mode' => 'edit',
+                    'render_callback' => function ($block) use ($block_type, $args) {
+                        $block_fields = [];
+                        foreach (Resolvers::resolve_array_field($block, 'data') as $field_name => $field_value) {
+                            if (!str_starts_with($field_name, '_')) {
+                                $block_fields[$field_name] = $field_value;
+                            }
+                        }
+                        $props = self::get_block_props(get_the_ID(), $block_type, $block_fields);
+
+                        echo '<div data-akka-component="' .
+                            $args['akka_component_name'] .
+                            '" data-akka-props="' .
+                            rawurlencode(json_encode($props)) .
+                            '"></div>';
+                    },
+                ])
+            );
+        });
+    }
+
     private static function get_block_props($post_id, $block_type, $block_attributes, $block_content = null)
     {
         if (!isset(self::$akka_blocks[$block_type])) {
