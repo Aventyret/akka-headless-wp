@@ -138,10 +138,16 @@ class AkkaBlocks
         );
     }
 
-    public static function register_acf_block_type($block_type, $acf_args, $args = [])
+    public static function register_acf_block_type($block_type, $args = [], $acf_block = [])
     {
         if (!Resolvers::resolve_field($args, 'akka_component_name')) {
             throw new \Exception('Missing akka component name for Acf block ' . $block_type);
+        }
+        if (!Resolvers::resolve_field($acf_block, 'title')) {
+            throw new \Exception('Missing block title for Acf block ' . $block_type);
+        }
+        if (!str_starts_with($block_type, 'acf/')) {
+            throw new \Exception('Block type has to start with acf/ for Akka ACF blocks. Bad type:' . $block_type);
         }
 
         add_filter('akka_allowed_blocks', function ($blocks) use ($block_type, $args) {
@@ -160,7 +166,7 @@ class AkkaBlocks
             // If no props callback is provided, props are the same as block attributes
             self::register_acf_block_type(
                 $block_type,
-                $acf_args,
+                $acf_block,
                 array_merge($args, [
                     'block_props_callback' => function ($post_id, $block_attributes) {
                         return $block_attributes;
@@ -172,18 +178,13 @@ class AkkaBlocks
 
         self::$akka_blocks[$block_type] = $args;
 
-        add_action('acf/init', function () use ($block_type, $acf_args, $args) {
+        add_action('acf/init', function () use ($block_type, $acf_block, $args) {
             acf_register_block_type(
-                array_merge($acf_args, [
+                array_merge($acf_block, [
+                    'name' => substr($block_type, strlen('acf/')),
                     'mode' => 'edit',
                     'render_callback' => function ($block) use ($block_type, $args) {
-                        $block_fields = [];
-                        foreach (Resolvers::resolve_array_field($block, 'data') as $field_name => $field_value) {
-                            if (!str_starts_with($field_name, '_')) {
-                                $block_fields[$field_name] = $field_value;
-                            }
-                        }
-                        $props = self::get_block_props(get_the_ID(), $block_type, $block_fields);
+                        $props = self::get_block_props(get_the_ID(), $block_type, get_fields($block['id']));
 
                         echo '<div data-akka-component="' .
                             $args['akka_component_name'] .

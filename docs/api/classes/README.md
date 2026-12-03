@@ -603,10 +603,12 @@ Registers a Solarplexus block as an Akka Block. The block needs to be registered
 ### register_acf_block_type
 
 ```php
-\Akka\AkkaBlocks::register_block_type($block_type, $acf_args = [], $args = []);
+\Akka\AkkaBlocks::register_block_type($block_type, $args = [], $acf_block = []);
 ```
 
 Registers an ACF block that renders props to a frontend component. There needs to be a matching AkkaComponent imported in AkkaComponents.jsx in the frontend application.
+
+`name` and `render_callback` and `post_type` in `$acf_block` are all handled by Akka, so they can be left out.
 
 NOTE: Currently `mode` for Akka ACF block will be forced into `edit`. Support for `preview` and `auto` is coming up.
 
@@ -615,8 +617,8 @@ NOTE: Currently `mode` for Akka ACF block will be forced into `edit`. Support fo
 | Parameter     | Type     | Description                                          |
 | ------------- | -------- | ---------------------------------------------------- |
 | `$block_type` | `string` | Block type identifier (e.g., `'theme/hero'`).        |
-| `$acf_args`   | `array`  | Args to acfs `acf_register_block_type`. See ACF docs |
 | `$args`       | `array`  | Block configuration.                                 |
+| `$acf_block`  | `array`  | Args to acfs `acf_register_block_type`. See ACF docs |
 
 **Args:**
 
@@ -633,19 +635,6 @@ NOTE: Currently `mode` for Akka ACF block will be forced into `edit`. Support fo
 \Akka\AkkaBlocks::register_block_type(
   'akka/hero',
   [
-    'name' => 'hero',
-    'title' => __('Hero', 'akka-theme'),
-    'mode' => 'auto',
-    'post_types' => ['page', 'post'],
-    'multiple' => false,
-    'supports' => [
-      'multiple' => true,
-      'align' => false,
-      'mode' => false,
-      'jsx' => true,
-    ],
-  ],
-  [
     'akka_component_name' => 'Hero',
     'block_props_callback' => function ($post_id, $block_attributes) {
       return [
@@ -653,6 +642,17 @@ NOTE: Currently `mode` for Akka ACF block will be forced into `edit`. Support fo
         'image' => \Akka\Resolvers::resolve_image($block_attributes['image_field_name']),
       ];
     },
+  ],
+  [
+    'title' => __('Hero', 'akka-theme'),
+    'mode' => 'auto',
+    'multiple' => false,
+    'supports' => [
+      'multiple' => true,
+      'align' => false,
+      'mode' => false,
+      'jsx' => true,
+    ],
   ]
 );
 ```
