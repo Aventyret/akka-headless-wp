@@ -387,7 +387,7 @@ Resolves a field as an array (returns `[]` if empty).
 \Akka\Resolvers::resolve_post_blurb_field($fields_source, $field_name);
 ```
 
-Resolves an ACF post object field to a Post Blurb. Returns `null` if the post no longer exists.
+Resolves an ACF post object field to a Post Blurb.
 
 ---
 
@@ -397,7 +397,7 @@ Resolves an ACF post object field to a Post Blurb. Returns `null` if the post no
 \Akka\Resolvers::resolve_post_blurbs_field($fields_source, $field_name);
 ```
 
-Resolves an ACF relationship/post object field to multiple Post Blurbs. Accepts both post ids and `WP_Post` objects. Posts that no longer exist are skipped.
+Resolves an ACF relationship/post object field to multiple Post Blurbs.
 
 ---
 

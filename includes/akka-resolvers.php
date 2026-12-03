@@ -84,26 +84,21 @@ class Resolvers
         if (is_numeric($field)) {
             $field = get_post($field);
         }
-        if (!$field) {
-            return null;
-        }
         return Post::post_to_blurb($field);
     }
 
     public static function resolve_post_blurbs_field($fields_source, $field_name)
     {
         $field = self::resolve_field($fields_source, $field_name);
-        if (empty($field) || !is_array($field)) {
+        if (!$field) {
             return [];
         }
-        return array_values(
-            array_filter(
-                array_map(function ($post) {
-                    $p = is_numeric($post) ? get_post($post) : $post;
-                    return $p ? Post::post_to_blurb($p) : null;
-                }, $field)
-            )
-        );
+        return array_map(function ($post_id) use ($field) {
+            if (is_numeric($field)) {
+                $p = get_post($post_id);
+            }
+            return Post::post_to_blurb($p);
+        }, $field);
     }
 
     public static function resolve_post_single_field($fields_source, $field_name)
