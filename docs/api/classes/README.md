@@ -472,6 +472,16 @@ Returns audio/video attributes for a media attachment.
 
 ---
 
+### resolve_repeater_field_from_raw_fields
+
+```php
+\Akka\Resolvers::resolve_repeater_field_from_raw_fields($fields, $field_name);
+```
+
+Returns an array with repeater row fields. Use this if you have an ACF raw fields array (`['rows' => 1, 'rows_0_heading' => 'First row heading']`), for instance in ACF block callbacks.
+
+---
+
 ## Term
 
 Handles taxonomy term data.
