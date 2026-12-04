@@ -44,6 +44,39 @@ class Resolvers
         return $fields[$field_name];
     }
 
+    public static function resolve_repeater_field_from_raw_fields($fields, $field_name)
+    {
+        $repeater_length = self::resolve_field($fields, $field_name);
+        if ($repeater_length === null) {
+            return null;
+        }
+        if ($repeater_length === 0) {
+            return [];
+        }
+        $repeater_field_names = [];
+        foreach ($fields as $key => $value) {
+            $prefix = $field_name . '_0_';
+            if (str_starts_with($key, $prefix)) {
+                $repeater_field_names[] = substr($key, strlen($prefix));
+            }
+        }
+        if (empty($repeater_field_names)) {
+            return null;
+        }
+        $i = 0;
+        return array_map(function ($n) use ($fields, $field_name, $repeater_field_names, &$i) {
+            $row = [];
+            foreach ($repeater_field_names as $repeater_field_name) {
+                $row[$repeater_field_name] = Resolvers::resolve_field(
+                    $fields,
+                    $field_name . '_' . $i . '_' . $repeater_field_name
+                );
+            }
+            $i++;
+            return $row;
+        }, array_fill(0, $repeater_length, null));
+    }
+
     public static function resolve_boolean_field($fields_source, $field_name)
     {
         $field = self::resolve_field($fields_source, $field_name);
