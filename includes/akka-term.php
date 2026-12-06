@@ -50,9 +50,9 @@ class Term
         );
     }
 
-    public static function get_terms($taxonomy_slug)
+    public static function get_terms($taxonomy_slug, $hide_empty = false)
     {
-        $taxonomy_terms = get_terms(['taxonomy' => $taxonomy_slug, 'hide_empty' => false]);
+        $taxonomy_terms = get_terms(['taxonomy' => $taxonomy_slug, 'hide_empty' => $hide_empty]);
         return array_map(
             function ($term) use ($taxonomy_slug) {
                 $term_url = self::get_url($term->term_id, $taxonomy_slug);
