@@ -489,10 +489,10 @@ Handles taxonomy term data.
 ### get_terms
 
 ```php
-\Akka\Term::get_terms($taxonomy_slug);
+\Akka\Term::get_terms($taxonomy_slug, $hide_empty);
 ```
 
-Returns all terms for a taxonomy.
+Returns all terms for a taxonomy. Hide empty is false by default.
 
 ---
 
