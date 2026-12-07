@@ -114,6 +114,7 @@ class AkkaBlocks
                     unset($block_attributes['searchResults']);
                 }
                 $props = array_merge($block_attributes, $props);
+                unset($props['post_objects'], $props['config']);
 
                 return array_merge($splx_args, ['props' => $props]);
             },
