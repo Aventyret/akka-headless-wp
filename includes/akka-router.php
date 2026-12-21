@@ -163,6 +163,12 @@ class Router
             $post_id = apply_filters('akka_resolve_unmatched_permalink', $post_id, $permalink_parts);
         }
         $post_types_with_custom_structures = apply_filters('akka_custom_post_strucure_post_types', ['post', 'page']);
+        $post_types_with_custom_structures = apply_filters_deprecated(
+            'ahw_custom_post_strucure_post_types',
+            [$post_types_with_custom_structures],
+            '3.8.3',
+            'akka_custom_post_strucure_post_types'
+        );
         if (!$post_id && $permalink != '/' && count($permalink_parts) > 1) {
             foreach ($post_types_with_custom_structures as $post_type) {
                 $post_type_object = get_post_type_object($post_type);
